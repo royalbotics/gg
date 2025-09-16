@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hello World Animations</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4, #a18cd1, #fbc2eb);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow-x: hidden;
+  }
+
+  @keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  h1 {
+    font-size: 6rem;
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  h1 span {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(100px) rotate(30deg) scale(0.5);
+    transition: all 0.8s ease;
+    background: linear-gradient(90deg, #ff6ec4, #7873f5, #42e695);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0 2px;
+  }
+
+  h1 span.animated {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+
+  h1 span:hover {
+    filter: drop-shadow(0 0 10px #fff) drop-shadow(0 0 20px #ff6ec4);
+    transform: scale(1.2) rotate(-10deg);
+  }
+</style>
+</head>
+<body>
+
+<h1 id="hello-world">
+  <span>H</span><span>e</span><span>l</span><span>l</span><span>o</span>
+  <span> </span>
+  <span>W</span><span>o</span><span>r</span><span>l</span><span>d</span>
+</h1>
+
+<script>
+  const letters = document.querySelectorAll('#hello-world span');
+
+  function animateLetters() {
+    letters.forEach((letter, index) => {
+      setTimeout(() => {
+        letter.classList.add('animated');
+      }, index * 150);
+    });
+  }
+
+  window.addEventListener('scroll', animateLetters);
+  window.addEventListener('load', animateLetters);
+</script>
+
+</body>
+</html>
